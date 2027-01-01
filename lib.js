@@ -1,18 +1,20 @@
 const STORAGE_KEY = 'perpustakaan.libraryku';
 const libraryku = [];
 
-function buku(judul, author, tahun, halaman, sudahDibaca = false) {
-    this.id = self.crypto.randomUUID();
-    this.title = judul;
-    this.author = author;
-    this.year = tahun;
-    this.pages = halaman;
-    this.isRead = Boolean(sudahDibaca);
-}
+class buku {
+    constructor(judul, author, tahun, halaman, sudahDibaca = false) {
+        this.id = self.crypto.randomUUID();
+        this.title = judul;
+        this.author = author;
+        this.year = tahun;
+        this.pages = halaman;
+        this.isRead = Boolean(sudahDibaca);
+    }
 
-buku.prototype.toggleDibaca = function () {
-    this.isRead = !this.isRead;
-};
+    toggleDibaca() {
+        this.isRead = !this.isRead;
+    }
+}
 
 function simpanKeStorage() {
     try {
